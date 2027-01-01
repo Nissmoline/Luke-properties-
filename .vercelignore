@@ -1,0 +1,13 @@
+node_modules
+dist
+.ssr
+
+.vercel
+.env*
+*.log
+
+Luke/
+site/
+*.zip
+*.pdf
+AI-BRIEF.md
