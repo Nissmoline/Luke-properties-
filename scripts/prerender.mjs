@@ -5,6 +5,8 @@ import { render, meta, company, missing, pages, path, origins, canonical, domain
 
 const dist = fileURLToPath(new URL('../dist', import.meta.url))
 const template = await readFile(dist + '/index.html', 'utf8')
+// A root index.html takes precedence over Vercel's host-specific rewrites.
+if (domains) await rm(dist + '/index.html')
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const langs = Object.keys(origins)
 const csp = "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'"

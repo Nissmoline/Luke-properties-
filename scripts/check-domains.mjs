@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
+await assert.rejects(readFile(new URL('../dist/index.html', import.meta.url)), { code: 'ENOENT' })
+
 for (const [lang, domain] of [['el', 'gr'], ['en', 'com']]) {
   const read = file => readFile(new URL('../dist/_pages/' + lang + '/' + file, import.meta.url), 'utf8')
   const site = 'https://www.lukeathensproperties.' + domain
