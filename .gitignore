@@ -11,3 +11,19 @@ dist
 *.zip
 *.pdf
 AI-BRIEF.md
+
+# Local tooling, private credentials and test artifacts
+.vite/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.pem
+*.key
+*.pfx
+*.bak
+coverage/
+playwright-report/
+test-results/
+screenshots/
+*.tsbuildinfo

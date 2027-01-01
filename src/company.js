@@ -3,7 +3,7 @@
 // `null` = not in the certificate, must be supplied before launch.
 // `npm run check:legal` lists whatever is still missing.
 export const company = {
-  siteUrl: null, // e.g. 'https://www.example.gr' — enables canonical, hreflang, sitemap
+  siteUrl: 'https://www.lukeathensproperties.com', // e.g. 'https://www.example.gr' — enables canonical, hreflang, sitemap
   email: null, // required by P.D. 131/2003, art. 4(1)(c)
 
   tradeName: 'LUKE ATHENS PROPERTIES',

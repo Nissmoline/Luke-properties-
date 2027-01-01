@@ -48,7 +48,9 @@ function Header({ lang, page, t }) {
       <div className="header-end">
         <nav className="langs" aria-label={t.nav.language}>
           {[['en', 'EN', 'English'], ['el', 'ΕΛ', 'Ελληνικά']].map(([l, short, name]) => (
-            <a key={l} href={path(l, page === 'notfound' ? 'home' : page)} hrefLang={l} lang={l} aria-label={`${short} – ${name}`} aria-current={l === lang ? 'true' : undefined}>{short}</a>
+            <a key={l} href={path(l, page === 'notfound' ? 'home' : page)} onClick={e => {
+              if (page === 'home') e.currentTarget.hash = location.hash
+            }} hrefLang={l} lang={l} aria-label={`${short} – ${name}`} aria-current={l === lang ? 'true' : undefined}>{short}</a>
           ))}
         </nav>
         <a className="btn btn-dark" href={`${home}#contact`}>{t.nav.contact} <Arrow /></a>
@@ -200,7 +202,9 @@ function Footer({ t, lang, page }) {
           ))}
         </nav>
       </div>
-      <div className="footer-end"><span>© 2027 Luke Athens Properties</span><a href="#top">{f.top} <Arrow to="up" /></a></div>
+      <div className="footer-end"><span>© 2027 Luke Athens Properties</span>
+        <span className="credit">{lang === 'el' ? 'Δημιουργία ιστοσελίδας από' : 'Website by'} <a href="https://impacttech.gr/">ImpactTech</a></span>
+        <a href="#top">{f.top} <Arrow to="up" /></a></div>
     </footer>
   )
 }

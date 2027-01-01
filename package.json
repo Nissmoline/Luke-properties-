@@ -8,7 +8,8 @@
     "images": "node scripts/images.mjs",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "check:legal": "node scripts/check-legal.mjs"
+    "check:legal": "node scripts/check-legal.mjs",
+    "build:vercel": "vite build --mode domains && vite build --mode domains --ssr src/entry-server.jsx --outDir .ssr && node scripts/prerender.mjs && node scripts/check-domains.mjs"
   },
   "dependencies": {
     "@fontsource/tinos": "^6.0.2",

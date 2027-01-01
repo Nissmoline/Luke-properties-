@@ -1,5 +1,11 @@
 export const pages = ['home', 'legal', 'privacy', 'terms', 'accessibility']
-export const path = (lang, page) => (lang === 'el' ? '/el/' : '/') + (page === 'home' ? '' : page + '/')
+import { company } from './company.js'
+
+export const origins = { en: company.siteUrl, el: 'https://www.lukeathensproperties.gr' }
+export const slug = page => page === 'home' ? '/' : '/' + page + '/'
+export const canonical = (lang, page) => origins[lang] + slug(page)
+export const domains = import.meta.env.MODE === 'domains'
+export const path = (lang, page) => domains ? canonical(lang, page) : (lang === 'el' ? '/el' : '') + slug(page)
 
 export function resolve(pathname) {
   const parts = pathname.replace(/index\.html$/, '').split('/').filter(Boolean)

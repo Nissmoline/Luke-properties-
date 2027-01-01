@@ -2,13 +2,97 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "npm ci",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run build:vercel",
   "outputDirectory": "dist",
   "trailingSlash": true,
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_pages/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/el/",
+      "destination": "https://www.lukeathensproperties.gr/",
+      "permanent": true
+    },
+    {
+      "source": "/el/:page/",
+      "destination": "https://www.lukeathensproperties.gr/:page/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/_pages/el/home.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lukeathensproperties.gr"
+        }
+      ]
+    },
+    {
+      "source": "/:page(legal|privacy|terms|accessibility)/",
+      "destination": "/_pages/el/:page.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lukeathensproperties.gr"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/_pages/el/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lukeathensproperties.gr"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/_pages/el/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lukeathensproperties.gr"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/_pages/en/home.html"
+    },
+    {
+      "source": "/:page(legal|privacy|terms|accessibility)/",
+      "destination": "/_pages/en/:page.html"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/_pages/en/robots.txt"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/_pages/en/sitemap.xml"
     }
   ]
 }

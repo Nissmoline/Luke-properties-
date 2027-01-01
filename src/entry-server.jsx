@@ -3,7 +3,7 @@ import App from './App.jsx'
 import { text } from './text.js'
 import { legal } from './legal.js'
 export { company, missing } from './company.js'
-export { pages, path } from './routes.js'
+export { pages, path, origins, canonical, domains } from './routes.js'
 
 export const render = (route) => renderToString(<App {...route} />)
 export function meta({ lang, page }) {

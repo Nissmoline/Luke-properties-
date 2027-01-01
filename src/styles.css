@@ -152,6 +152,11 @@ summary h3 { font: 400 clamp(28px, 3vw, 54px)/1.1 var(--serif); letter-spacing: 
 .footer a { display: inline-block; padding: 3px 0; text-underline-offset: 5px; }
 .footer [aria-current] { text-decoration: underline; }
 .footer-end { display: flex; justify-content: space-between; gap: 24px; padding: 20px 0 28px; border-top: 1px solid var(--rule-dark); }
+.credit a { color:var(--sand); text-decoration:underline; text-underline-offset:4px; }
+.footer-end { align-items:center; flex-wrap:wrap; }
+@media (max-width:760px) {
+  .credit { order:3; flex-basis:100%; }
+}
 .footer-end a { display: inline-flex; align-items: center; gap: 10px; }
 
 /* Legal pages */

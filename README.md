@@ -34,10 +34,15 @@ React + Vite. Английская версия на `/`, греческая н�
 
 Команда создаёт предварительное развёртывание. Проверьте /, /el/, /el/legal/ и обновление страницы по прямой ссылке. Предварительная ссылка может быть доступна другим людям. До загрузки проверьте, что согласованы все публикуемые сведения об участнике компании.
 
-Настройки уже заданы в vercel.json и package.json. Используются Vite, Node.js 24.x, npm ci, npm run build, каталог dist. Переменные окружения не требуются. Не добавляйте перенаправление всех URL на index.html, поскольку каждая страница имеет отдельный HTML.
+Настройки уже заданы в vercel.json и package.json. Используются Vite, Node.js 24.x, npm ci, npm run build:vercel, каталог dist. Переменные окружения не требуются. Не добавляйте перенаправление всех URL на index.html, поскольку каждая страница имеет отдельный HTML.
 
 После заполнения src/company.js укажите в siteUrl постоянный HTTPS-адрес. Пересоберите сайт для генерации sitemap.xml, canonical и hreflang. Для публикации через CLI выполните по порядку, продолжая только при успешной проверке:
 
     npm run check:legal
     npm run build
     npx vercel --prod
+
+
+## Языковые домены
+
+На Vercel оба адреса www.lukeathensproperties.com и www.lukeathensproperties.gr должны быть подключены к Production. Домены без www перенаправляются на www в своей зоне. Сборка npm run build:vercel записывает HTML, robots.txt и sitemap.xml в dist/_pages/en и dist/_pages/el. Правила vercel.json выбирают файлы по имени хоста. Старые ссылки /el/ ведут на греческий домен. Для локальной проверки без Vercel используйте npm run build и npm run preview с маршрутами / и /el/.
